@@ -1,0 +1,9 @@
+/* Página de Favoritos */
+.favorites-container {
+  text-align: center;
+  padding: 40px;
+}
+
+.favorites-container h1 {
+  color: #e91e63;
+}

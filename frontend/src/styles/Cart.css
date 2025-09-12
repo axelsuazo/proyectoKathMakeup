@@ -1,0 +1,9 @@
+/* Página del Carrito */
+.cart-container {
+  text-align: center;
+  padding: 40px;
+}
+
+.cart-container h1 {
+  color: #e91e63;
+}

@@ -1,0 +1,12 @@
+/* Página sobre nosotros */
+.about-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.about-container h1 {
+  color: #e91e63;
+  margin-bottom: 15px;
+}

@@ -1,0 +1,10 @@
+/* Página principal */
+.home-container {
+  text-align: center;
+  padding: 50px;
+}
+
+.home-container h1 {
+  color: #e91e63;
+  margin-bottom: 20px;
+}
