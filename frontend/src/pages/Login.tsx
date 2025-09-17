@@ -1,40 +1,60 @@
 import React, { useState } from "react";
-import type { User } from "../types/types";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import "../styles/Login.css";
 
 interface LoginProps {
-  onLogin: (u: User) => void;
+  onLogin: (token: string, u: any) => void;
 }
 
-// página de login
+const API_URL = "http://localhost:4000/api";
+
 const Login: React.FC<LoginProps> = ({ onLogin }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
-  // al enviar el form creamos un usuario ficticio
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const fakeUser: User = { id: 1, name: "Cliente", email };
-    onLogin(fakeUser);
+    setError("");
+    try {
+      const res = await axios.post(`${API_URL}/auth/login`, { email, password });
+      onLogin(res.data.token, res.data.user);
+      navigate("/");
+    } catch (err) {
+      setError("Credenciales inválidas. Por favor, intente de nuevo.");
+    }
   };
 
   return (
     <div className="login-container">
-      <h1>Iniciar Sesión</h1>
+      <h1 className="text-center">Iniciar Sesión</h1>
+      {error && <div className="alert alert-danger">{error}</div>}
       <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="Correo electrónico"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <input
-          type="password"
-          placeholder="Contraseña"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <button type="submit">Entrar</button>
+        <div className="mb-3">
+          <label className="form-label">Correo electrónico</label>
+          <input
+            type="email"
+            className="form-control"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </div>
+        <div className="mb-3">
+          <label className="form-label">Contraseña</label>
+          <input
+            type="password"
+            className="form-control"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
+        <div className="d-grid">
+          <button type="submit" className="btn btn-primary">Entrar</button>
+        </div>
       </form>
     </div>
   );
