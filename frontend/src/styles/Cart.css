@@ -1,9 +1,15 @@
-/* Página del Carrito */
+/*  Carrito */
 .cart-container {
   text-align: center;
-  padding: 40px;
+  padding: 60px 20px;
+  background: #ffffff;
+  border-radius: 20px;
+  margin: 30px;
+  border: 1px solid #f0e6da;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
 .cart-container h1 {
-  color: #e91e63;
+  color: #d4a373;
+  margin-bottom: 20px;
 }

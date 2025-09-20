@@ -1,38 +1,82 @@
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import type { User } from "../types/types";
+import "../styles/Navbar.css";
 
-function Navbar({ user, onLogout, cartCount }: { user: User | null; onLogout: () => void; cartCount: number }) {
+function Navbar({
+  user,
+  onLogout,
+  cartCount,
+}: {
+  user: User | null;
+  onLogout: () => void;
+  cartCount: number;
+}) {
+  const [open, setOpen] = useState(false);
+
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-3">
-      <Link className="navbar-brand" to="/">Kath Makeup</Link>
-      <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span className="navbar-toggler-icon"></span>
-      </button>
-      <div className="collapse navbar-collapse" id="navbarNav">
-        <ul className="navbar-nav me-auto">
-          <li className="nav-item"><Link className="nav-link" to="/">Home</Link></li>
-          <li className="nav-item"><Link className="nav-link" to="/about">About</Link></li>
-          <li className="nav-item"><Link className="nav-link" to="/orders">Mis Pedidos</Link></li>
-          <li className="nav-item"><Link className="nav-link" to="/favorites">Favoritos</Link></li>
-        </ul>
-        <div className="d-flex">
-          <Link className="btn btn-outline-light me-2 position-relative" to="/cart">
-            Carrito <span className="badge bg-danger">{cartCount}</span>
-          </Link>
-          {user ? (
-            <>
-              <span className="text-light me-3 d-flex align-items-center">Hola, {user.name}</span>
-              <button className="btn btn-outline-light" onClick={onLogout}>Salir</button>
-            </>
-          ) : (
-            <>
-              <Link className="btn btn-outline-light me-2" to="/login">Login</Link>
-              <Link className="btn btn-light" to="/register">Registro</Link>
-            </>
-          )}
+    <header className="site-header">
+      <div className="topbar">
+        <div className="container topbar-inner">
+          <div className="left">
+            <span>📞 +504 xxxx-xxxx</span>
+            <span> | </span>
+            <a href="mailto:info@example.com">KathMakeupEjemplo@gmail.com</a>
+          </div>
+          <div className="right">
+            <span></span>
+          </div>
         </div>
       </div>
-    </nav>
+
+      <div className="nav-main container">
+        <div className="brand">
+          <Link to="/" className="brand-link">
+            <img src="/logo192.png" alt="Kath Makeup" className="brand-logo" />
+            <span className="brand-text">Kath Makeup</span>
+          </Link>
+        </div>
+
+        <nav className={`navlinks ${open ? "open" : ""}`}>
+          <Link to="/">Hogar</Link>
+          <Link to="/about">Acerca de</Link>
+          <Link to="/product/1">Tienda</Link>
+          <Link to="/orders">Mis Pedidos</Link>
+          <Link to="/favorites">Favoritos</Link>
+        </nav>
+
+        <div className="nav-actions">
+          <Link to="/cart" className="cart-btn" aria-label="Carrito">
+            <span className="cart-icon">🛒</span>
+            <span className="cart-count">{cartCount}</span>
+          </Link>
+
+          {user ? (
+            <div className="user-block">
+              <span className="hello">Hola, {user.name}</span>
+              <button className="btn-ghost" onClick={onLogout}>
+                Salir
+              </button>
+            </div>
+          ) : (
+            <div className="auth-links">
+              <Link to="/login" className="link-ghost">Login</Link>
+              <Link to="/register" className="btn-primary">Registro</Link>
+            </div>
+          )}
+
+          <button
+            className={`hamburger ${open ? "is-active" : ""}`}
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
+      </div>
+    </header>
   );
 }
 

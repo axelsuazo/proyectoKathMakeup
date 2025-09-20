@@ -1,10 +1,24 @@
 .product-card {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
+  border: 1px solid rgba(0,0,0,0.03);
+  border-radius: 12px;
+  background: white;
+  padding: 12px;
+  text-align: center;
+  transition: all 0.25s ease;
 }
-
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+.product-card .img-wrap { display:block; }
 .product-card img {
-    height: 250px;
-    object-fit: cover;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
 }
+.product-card .card-title {
+  margin: 12px 0 6px;
+  color: #3f3a36;
+  font-weight: 700;
+}
+.product-card .card-text { color: #6b5f59; margin-bottom: 10px; }
+.product-card .btn { font-weight: 700; border-radius: 10px; }
+.fav-btn { color: #e64a4a; background: transparent; border: none; font-size: 18px; }

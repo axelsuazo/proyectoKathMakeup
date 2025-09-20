@@ -48,7 +48,7 @@ const SingleProduct: React.FC<SingleProductProps> = ({ addToCart, toggleFavorite
         <p>{product.description}</p>
         <div className="d-flex gap-2 mt-3">
           <button className="btn btn-primary btn-lg" onClick={() => addToCart(product)}>Añadir al carrito</button>
-          <button className="btn btn-outline-danger btn-lg" onClick={() => toggleFavorite(product)}>❤️ Favorito</button>
+          <button className="btn btn-outline-danger btn-lg" onClick={() => toggleFavorite(product)}> Favorito</button>
         </div>
       </div>
     </div>

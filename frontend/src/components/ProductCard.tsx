@@ -10,10 +10,17 @@ interface ProductCardProps {
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ product, addToCart, toggleFavorite }) => {
-  const imageUrl = `http://localhost:4000/${product.image}`;
+  // Si product.image es una URL absoluta la usamos tal cual; si no, la resolvemos al backend
+  const imageUrl =
+    product.image && /^https?:\/\//i.test(product.image)
+      ? product.image
+      : product.image
+      ? `http://localhost:4000/${product.image}`
+      : '/placeholder-product.png';
+
   return (
     <div className="card product-card">
-      <Link to={`/product/${product.id}`}>
+      <Link to={`/product/${product.id}`} className="img-wrap">
         <img src={imageUrl} className="card-img-top" alt={product.name} />
       </Link>
       <div className="card-body">
@@ -23,7 +30,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, addToCart, toggleFav
         <p className="card-text">L. {product.price.toFixed(2)}</p>
         <div className="d-flex justify-content-between align-items-center">
           <button className="btn btn-primary" onClick={() => addToCart(product)}>Añadir al carrito</button>
-          <button className="btn btn-link" onClick={() => toggleFavorite(product)}>❤️</button>
+          <button className="btn btn-link fav-btn" onClick={() => toggleFavorite(product)}>❤️</button>
         </div>
       </div>
     </div>
