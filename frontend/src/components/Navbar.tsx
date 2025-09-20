@@ -32,13 +32,13 @@ function Navbar({
       <div className="nav-main container">
         <div className="brand">
           <Link to="/" className="brand-link">
-            <img src="/logo192.png" alt="Kath Makeup" className="brand-logo" />
+            <img src="/Imagenes1/Logo_Kat.png" alt="Kath Makeup" className="brand-logo" />
             <span className="brand-text">Kath Makeup</span>
           </Link>
         </div>
 
         <nav className={`navlinks ${open ? "open" : ""}`}>
-          <Link to="/">Hogar</Link>
+          <Link to="/">Inicio</Link>
           <Link to="/about">Acerca de</Link>
           <Link to="/product/1">Tienda</Link>
           <Link to="/orders">Mis Pedidos</Link>
@@ -60,8 +60,8 @@ function Navbar({
             </div>
           ) : (
             <div className="auth-links">
-              <Link to="/login" className="link-ghost">Login</Link>
-              <Link to="/register" className="btn-primary">Registro</Link>
+              <Link to="/login" className="link-ghost">Iniciar Sesion</Link>
+              <Link to="/register" className="btn-primary">Registrarse</Link>
             </div>
           )}
 

@@ -28,6 +28,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
   };
 
   return (
+  <div className="login-page">
     <div className="login-container">
       <h1 className="text-center">Iniciar Sesión</h1>
       {error && <div className="alert alert-danger">{error}</div>}
@@ -39,6 +40,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
             className="form-control"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            placeholder="tucorreo@gmail.com"
             required
           />
         </div>
@@ -49,15 +51,21 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
             className="form-control"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            placeholder="Introduce tu contraseña"
             required
           />
         </div>
         <div className="d-grid">
           <button type="submit" className="btn btn-primary">Entrar</button>
         </div>
+
+        <div className="register-link">
+        ¿No tienes cuenta? <a href="/register">Regístrate aquí</a>
+        </div>
       </form>
     </div>
-  );
+  </div>
+);
 };
 
-export default Login;
+export default Login;

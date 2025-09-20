@@ -9,21 +9,20 @@ interface HomeProps {
 }
 
 const sampleProducts: Product[] = [
-  { id: 1, name: "Base Implecable", price: 180.0, image: "https://images.unsplash.com/photo-1595992401637-1a7a5a6f0e1e?auto=format&fit=crop&w=800&q=60" },
-  { id: 2, name: "Fundacion Premium", price: 150.0, image: "https://images.unsplash.com/photo-1585238342026-55f17c8e8b17?auto=format&fit=crop&w=800&q=60" },
-  { id: 3, name: "Fundacion Activa", price: 120.0, image: "https://images.unsplash.com/photo-1600180758890-8d20a5c2f3c2?auto=format&fit=crop&w=800&q=60" },
-  { id: 4, name: "Brillo Labial Liquido", price: 95.0, image: "https://images.unsplash.com/photo-1585238342268-9b2d9b8b7b1c?auto=format&fit=crop&w=800&q=60" },
-  { id: 5, name: "Lapiz Labial Satinado", price: 85.0, image: "https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=800&q=60" },
-  { id: 6, name: "Golden Eyeshadow", price: 70.0, image: "https://images.unsplash.com/photo-1575936123452-b67c3203c357?auto=format&fit=crop&w=800&q=60" },
+  { id: 1, name: "Blush e iluminador she", price: 50.00, image: "https://firebasestorage.googleapis.com/v0/b/rnfirebaseinventory.appspot.com/o/products%2F72820a29-2785-4741-9476-5e5e8c3b61d6?alt=media&token=901ad0a5-3f0b-4fa8-b4ef-2054179e7b0b" },
+  { id: 2, name: "Corrector en barra concelear stick ushas", price: 45.00, image: "https://firebasestorage.googleapis.com/v0/b/rnfirebaseinventory.appspot.com/o/products%2F92655c0f-c953-4931-a30f-e122ead5a2a6?alt=media&token=67b28cad-898a-4cd1-85a0-b4922e56c7e9" },
+  { id: 3, name: "Encrespadora Celavi", price: 50.00, image: "https://firebasestorage.googleapis.com/v0/b/rnfirebaseinventory.appspot.com/o/products%2Fad00437d-2212-4be5-bd5a-f2bc4c5e90ef?alt=media&token=ca469a0f-b6ed-48c4-9b3d-513b689d10c5" },
+  { id: 4, name: "Sombras hongos frutales", price: 240.00, image: "https://firebasestorage.googleapis.com/v0/b/rnfirebaseinventory.appspot.com/o/products%2Fda251387-cbe8-450b-bc50-cfd76bad5de0?alt=media&token=2a48fc04-cd8e-4018-a93d-efb2294e82d5" },
+  { id: 5, name: "Sombras mediana ushas", price: 130.00, image: "https://firebasestorage.googleapis.com/v0/b/rnfirebaseinventory.appspot.com/o/products%2F954357d0-e3af-4a4b-a3ce-6c49b243043d?alt=media&token=740ef834-c320-46dd-bf4d-6ebb3c6ba6b9" },
+  { id: 6, name: "Base febble 24h matte", price: 110.00, image: "https://firebasestorage.googleapis.com/v0/b/rnfirebaseinventory.appspot.com/o/products%2Fcf355819-bf3f-4d71-884a-9c7514e61c5b?alt=media&token=4f45e688-db27-4364-a8e7-4b62b79274ff" },
 ];
 
 const categories = [
-  { id: "lips", title: "Lips Gloss", image: "https://images.unsplash.com/photo-1585238342055-8a7f6b3f2b8b?auto=format&fit=crop&w=400&q=60" },
-  { id: "moisturizer", title: "Moisturizer", image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=60" },
-  { id: "eyeliner", title: "Eyeliner", image: "https://images.unsplash.com/photo-1556228453-3a1b6d2a4c3a?auto=format&fit=crop&w=400&q=60" },
-  { id: "serum", title: "Serum", image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=60" },
-  { id: "cleanser", title: "Cleanser", image: "https://images.unsplash.com/photo-1542131596-2b1d3c45c6e6?auto=format&fit=crop&w=400&q=60" },
-  { id: "perfume", title: "Perfume", image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=400&q=60" },
+  { id: "cat1", title: "Blush e Iluminadores", image: "/Imagenes1/Blush_y_Iluminadores/Blush_y_Iluminadores_Categoria.png" },
+  { id: "cat2", title: "Productos Corporales", image: "/Imagenes1/Productos_Corporales/Productos_Corporales_Categoria.png" },
+  { id: "cat3", title: "Labiales", image: "/Imagenes1/Labiales/Labiales_Categoria.png" },
+  { id: "cat4", title: "Pestanas y Encrespadoras", image: "/Imagenes1/Pestañas_y_Encrespadoras/Pestañas_y_Encrespadoras_Categoria.png" },
+  { id: "cat5", title: "Para cejas", image: "/Imagenes1/Productos_para_Cejas/Productos_para_Cejas_Categoria.png" },
 ];
 
 const Home: React.FC<HomeProps> = ({ addToCart, toggleFavorite }) => {
@@ -49,7 +48,7 @@ const Home: React.FC<HomeProps> = ({ addToCart, toggleFavorite }) => {
       </section>
 
       <section className="categories container">
-        <h2 className="section-title">Comprar por categoria</h2>
+        <h2 className="section-title">Categorias más buscadas</h2>
         <div className="cats-grid">
           {categories.map(c => (
             <div key={c.id} className="cat">

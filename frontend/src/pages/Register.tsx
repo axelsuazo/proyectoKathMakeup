@@ -27,6 +27,7 @@ const Register: React.FC = () => {
   };
 
   return (
+  <div className="register-page">
     <div className="register-container">
       <h1 className="text-center">Crear Cuenta</h1>
       {error && <div className="alert alert-danger">{error}</div>}
@@ -39,6 +40,7 @@ const Register: React.FC = () => {
             className="form-control"
             value={name}
             onChange={(e) => setName(e.target.value)} 
+            placeholder="Tu nombre completo"
             required
           />
         </div>
@@ -49,6 +51,7 @@ const Register: React.FC = () => {
             className="form-control"
             value={email}
             onChange={(e) => setEmail(e.target.value)} 
+            placeholder="ejemplo@gmail.com"
             required
           />
         </div>
@@ -59,6 +62,7 @@ const Register: React.FC = () => {
             className="form-control"
             value={password}
             onChange={(e) => setPassword(e.target.value)} 
+            placeholder="••••••••"
             required
           />
         </div>
@@ -67,7 +71,8 @@ const Register: React.FC = () => {
         </div>
       </form>
     </div>
+  </div>
   );
 };
 
-export default Register;
+export default Register;
