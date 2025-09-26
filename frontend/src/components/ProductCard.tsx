@@ -1,7 +1,7 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import type { Product } from '../types/types';
-import '../styles/ProductCard.css';
+import React from "react";
+import { Link } from "react-router-dom";
+import type { Product } from "../types/types";
+import "../styles/ProductCard.css";
 
 interface ProductCardProps {
   product: Product;
@@ -9,14 +9,16 @@ interface ProductCardProps {
   toggleFavorite: (product: Product) => void;
 }
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
+
 const ProductCard: React.FC<ProductCardProps> = ({ product, addToCart, toggleFavorite }) => {
-  // Si product.image es una URL absoluta la usamos tal cual; si no, la resolvemos al backend
+  //resolvi imagen desde backend
   const imageUrl =
     product.image && /^https?:\/\//i.test(product.image)
       ? product.image
       : product.image
-      ? `http://localhost:4000/${product.image}`
-      : '/placeholder-product.png';
+      ? `${API_URL.replace("/api", "")}/${product.image}`
+      : "/placeholder-product.png";
 
   return (
     <div className="card product-card">
@@ -29,8 +31,12 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, addToCart, toggleFav
         </Link>
         <p className="card-text">L. {product.price.toFixed(2)}</p>
         <div className="d-flex justify-content-between align-items-center">
-          <button className="btn btn-primary" onClick={() => addToCart(product)}>Añadir al carrito</button>
-          <button className="btn btn-link fav-btn" onClick={() => toggleFavorite(product)}>❤️</button>
+          <button className="btn btn-primary" onClick={() => addToCart(product)}>
+            Añadir al carrito
+          </button>
+          <button className="btn btn-link fav-btn" onClick={() => toggleFavorite(product)}>
+            ❤️
+          </button>
         </div>
       </div>
     </div>

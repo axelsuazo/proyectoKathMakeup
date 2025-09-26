@@ -13,7 +13,8 @@ import Orders from "./pages/Orders";
 import "./styles/App.css";
 import type { Product, User, CartItem } from "./types/types";
 
-const API_URL = "http://localhost:4000/api";
+// 👉 Usa variable de entorno
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
 
 function App() {
   const [user, setUser] = useState<User | null>(null);
@@ -24,25 +25,28 @@ function App() {
   useEffect(() => {
     const savedToken = localStorage.getItem("token");
     if (savedToken) {
-      axios.get(`${API_URL}/auth/me`, {
-        headers: { Authorization: `Bearer ${savedToken}` }
-      })
-      .then(response => {
-        setUser(response.data.user);
-        fetchCart(savedToken);
-      })
-      .catch(() => {
-        localStorage.removeItem("token");
-        setUser(null);
-      });
+      axios
+        .get(`${API_URL}/auth/me`, {
+          headers: { Authorization: `Bearer ${savedToken}` },
+        })
+        .then((response) => {
+          setUser(response.data.user);
+          fetchCart(savedToken);
+        })
+        .catch(() => {
+          localStorage.removeItem("token");
+          setUser(null);
+        })
+        .finally(() => setLoading(false));
+    } else {
+      setLoading(false);
     }
-    setLoading(false);
   }, []);
 
   const fetchCart = async (token: string) => {
     try {
       const res = await axios.get(`${API_URL}/cart`, {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: { Authorization: `Bearer ${token}` },
       });
       setCart(res.data);
     } catch (err) {
@@ -70,9 +74,11 @@ function App() {
     }
     const token = localStorage.getItem("token");
     try {
-      await axios.post(`${API_URL}/cart/add`, { product_id: product.id, quantity: 1 }, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      await axios.post(
+        `${API_URL}/cart/add`,
+        { product_id: product.id, quantity: 1 },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
       fetchCart(token!);
       alert("Producto añadido al carrito!");
     } catch (err) {
@@ -85,9 +91,11 @@ function App() {
     if (!user) return;
     const token = localStorage.getItem("token");
     try {
-      await axios.post(`${API_URL}/cart/remove`, { product_id: productId }, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
+      await axios.post(
+        `${API_URL}/cart/remove`,
+        { product_id: productId },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
       fetchCart(token!);
     } catch (err) {
       console.error("Error removing from cart", err);

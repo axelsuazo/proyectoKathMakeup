@@ -3,7 +3,8 @@ import { useParams } from "react-router-dom";
 import axios from "axios";
 import type { Product } from "../types/types";
 
-const API_URL = "http://localhost:4000/api";
+// 👉 Usa variable de entorno en vez de hardcodear
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
 
 interface SingleProductProps {
   addToCart: (product: Product) => void;
@@ -34,7 +35,10 @@ const SingleProduct: React.FC<SingleProductProps> = ({ addToCart, toggleFavorite
   if (error) return <div className="alert alert-danger text-center">{error}</div>;
   if (!product) return null;
 
-  const imageUrl = `http://localhost:4000/${product.image}`;
+  // 👉 Manejo correcto de imagen (si es URL absoluta, úsala, si no, concáténala con la API)
+  const imageUrl = product.image?.startsWith("http")
+    ? product.image
+    : `${API_URL.replace("/api", "")}/${product.image}`;
 
   return (
     <div className="row mt-5">
