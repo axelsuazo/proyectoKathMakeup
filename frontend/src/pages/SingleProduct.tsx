@@ -1,58 +1,136 @@
-import React, { useState, useEffect } from "react";
+// frontend/src/pages/SingleProduct.tsx
+import React, { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
-import type { Product } from "../types/types";
+import "../styles/SingleProduct.css";
 
-// 👉 Usa variable de entorno en vez de hardcodear
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
+type RawProduct = {
+  id: number | string;
+  name: string;
+  description?: string | null;
+  image_url?: string | null;
+  price: number | string | null;
+  stock?: number | string | null;
+  category_id?: number | string | null;
+  category_name?: string | null;
+};
+
+type Product = {
+  id: number;
+  name: string;
+  description?: string | null;
+  image_url?: string | null;
+  price: number;
+  stock?: number | null;
+  category_id?: number | null;
+  category_name?: string | null;
+};
 
 interface SingleProductProps {
-  addToCart: (product: Product) => void;
-  toggleFavorite: (product: Product) => void;
+  // acepta tu addToCart que retorna Promise<void>
+  addToCart: (productId: number, qty?: number) => void | Promise<void>;
+  // hacer favorita desde esta vista es opcional; si no se pasa, no se muestra el botón
+  toggleFavorite?: (p: Product) => void;
 }
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
+
+const toNum = (v: unknown, d = 0): number => {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : d;
+};
 
 const SingleProduct: React.FC<SingleProductProps> = ({ addToCart, toggleFavorite }) => {
   const { id } = useParams<{ id: string }>();
-  const [product, setProduct] = useState<Product | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [raw, setRaw] = useState<RawProduct | null>(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    const fetchProduct = async () => {
-      try {
-        const res = await axios.get(`${API_URL}/products/${id}`);
-        setProduct(res.data);
-      } catch (err) {
-        setError("Producto no encontrado.");
-      } finally {
-        setLoading(false);
-      }
+    let alive = true;
+    setLoading(true);
+    setError("");
+    axios
+      .get(`${API_URL}/products/${id}`)
+      .then((res) => {
+        if (!alive) return;
+        const data = res.data?.product ?? res.data; // soporta { product } o objeto directo
+        setRaw(data);
+      })
+      .catch((err) => {
+        if (!alive) return;
+        console.error(err);
+        setError(err?.response?.data?.error || "No se pudo cargar el producto");
+      })
+      .finally(() => alive && setLoading(false));
+    return () => {
+      alive = false;
     };
-    fetchProduct();
   }, [id]);
 
-  if (loading) return <div className="text-center mt-5">Cargando producto...</div>;
-  if (error) return <div className="alert alert-danger text-center">{error}</div>;
-  if (!product) return null;
+  const product: Product | null = useMemo(() => {
+    if (!raw) return null;
+    return {
+      id: typeof raw.id === "string" ? Number(raw.id) : raw.id,
+      name: raw.name,
+      description: raw.description ?? null,
+      image_url: raw.image_url ?? (raw as any).image ?? null,
+      price: toNum(raw.price, 0),
+      stock: raw.stock !== undefined ? toNum(raw.stock, 0) : null,
+      category_id:
+        raw.category_id !== undefined && raw.category_id !== null
+          ? toNum(raw.category_id, null as any)
+          : null,
+      category_name: raw.category_name ?? null,
+    };
+  }, [raw]);
 
-  // 👉 Manejo correcto de imagen (si es URL absoluta, úsala, si no, concáténala con la API)
-  const imageUrl = product.image?.startsWith("http")
-    ? product.image
-    : `${API_URL.replace("/api", "")}/${product.image}`;
+  if (loading) {
+    return (
+      <div className="single-product-page">
+        <p>Cargando producto…</p>
+      </div>
+    );
+  }
+
+  if (error || !product) {
+    return (
+      <div className="single-product-page">
+        <p className="alert">{error || "Producto no encontrado"}</p>
+      </div>
+    );
+  }
+
+  const handleAdd = () => addToCart(product.id, 1);
+  const handleFav = () => toggleFavorite && toggleFavorite(product);
 
   return (
-    <div className="row mt-5">
-      <div className="col-md-6">
-        <img src={imageUrl} alt={product.name} className="img-fluid rounded shadow" />
-      </div>
-      <div className="col-md-6 d-flex flex-column justify-content-center">
-        <h1>{product.name}</h1>
-        <p className="text-muted">{product.category_name}</p>
-        <p className="lead">L. {product.price.toFixed(2)}</p>
-        <p>{product.description}</p>
-        <div className="d-flex gap-2 mt-3">
-          <button className="btn btn-primary btn-lg" onClick={() => addToCart(product)}>Añadir al carrito</button>
-          <button className="btn btn-outline-danger btn-lg" onClick={() => toggleFavorite(product)}> Favorito</button>
+    <div className="single-product-page">
+      <div className="product-card">
+        <div className="product-media">
+          <img
+            src={product.image_url || "https://via.placeholder.com/480x360?text=Producto"}
+            alt={product.name}
+          />
+        </div>
+        <div className="product-info">
+          <h2>{product.name}</h2>
+          <p className="product-price">Precio: L {product.price.toFixed(2)}</p>
+          {product.description && <p className="product-desc">{product.description}</p>}
+          {product.stock !== null && product.stock !== undefined && (
+            <p className="product-stock">Stock: {product.stock}</p>
+          )}
+
+          <div className="product-actions">
+            <button className="btn btn-primary" onClick={handleAdd}>
+              Agregar al carrito
+            </button>
+            {toggleFavorite && (
+              <button className="btn btn-outline" onClick={handleFav}>
+                ❤️ Favorito
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -60,3 +138,4 @@ const SingleProduct: React.FC<SingleProductProps> = ({ addToCart, toggleFavorite
 };
 
 export default SingleProduct;
+

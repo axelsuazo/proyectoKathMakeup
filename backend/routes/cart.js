@@ -4,6 +4,7 @@ const pool = require('../db');
 const { verifyToken } = require('../middleware/auth');
 
 
+<<<<<<< HEAD
 router.get('/', verifyToken, async (req, res) => {
   try{
     const userId = req.user.id;
@@ -66,3 +67,38 @@ router.post('/remove', verifyToken, async (req, res) => {
 });
 
 module.exports = router;
+=======
+// GET /api/cart
+router.get('/', verifyToken, async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const [cart] = await pool.query('SELECT id FROM carts WHERE user_id = ?', [userId]);
+    if (cart.length === 0) return res.json({ items: [] });
+
+    const cartId = cart[0].id;
+    const [rows] = await pool.query(`
+      SELECT ci.product_id,
+             ci.quantity,
+             p.name,
+             /* Fuerza number: DOUBLE y alias */
+             CAST(p.price AS DOUBLE) AS price,
+             p.image_url
+      FROM cart_items ci
+      JOIN products p ON p.id = ci.product_id
+      WHERE ci.cart_id = ?
+    `, [cartId]);
+
+    // Defensa extra por si alguna columna viene rara:
+    const items = rows.map(r => ({
+      ...r,
+      price: Number(r.price ?? 0),
+      quantity: Number(r.quantity ?? 0)
+    }));
+
+    res.json({ items });
+  } catch (err) {
+    console.error('Cart get error:', err);
+    res.status(500).json({ error: 'Error del servidor' });
+  }
+});
+>>>>>>> 96d1457 (actualizacion funacionamiento base dadtos y botones)
